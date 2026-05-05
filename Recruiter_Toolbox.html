@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Momentum Solar — Recruiter Toolbox</title>
+<meta name="description" content="The complete recruiting toolkit for Momentum Solar. Identify high-value passive candidates and master the conversation that converts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black:  #090909;
+    --navy:   #0f1923;
+    --navy2:  #161f2c;
+    --white:  #f5f4ef;
+    --gold:   #d4922a;
+    --gold2:  #f0a830;
+    --green:  #1a7a4a;
+    --pink:   #dd2a7b;
+    --border: #1e2530;
+    --border2:#2a3340;
+    --muted:  #6a7585;
+    --text:   #e8e9ed;
+    --sans:   'DM Sans', sans-serif;
+    --mono:   'DM Mono', monospace;
+    --disp:   'Bebas Neue', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--black); color: var(--text); font-family: var(--sans); overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    height: 56px; padding: 0 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(9,9,9,.95); backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .nav-logo { font-family: var(--disp); font-size: 15px; letter-spacing: .12em; color: var(--muted); }
+  .nav-logo span { color: var(--gold); }
+  .nav-divider { width: 1px; height: 16px; background: var(--border2); }
+  .nav-sub { font-family: var(--mono); font-size: 10px; letter-spacing: .12em; color: var(--muted); text-transform: uppercase; }
+
+  .hero {
+    padding: 140px 40px 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 50% 60% at 85% 10%, rgba(212,146,42,.07) 0%, transparent 60%),
+                radial-gradient(ellipse 40% 40% at 15% 85%, rgba(26,122,74,.05) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .eyebrow {
+    font-family: var(--mono); font-size: 10px; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px; display: flex; align-items: center; gap: 10px;
+  }
+  .eyebrow::before { content: ''; width: 20px; height: 1px; background: var(--gold); }
+  h1 {
+    font-family: var(--disp); font-size: clamp(56px, 9vw, 104px);
+    line-height: .92; letter-spacing: .03em; color: var(--white);
+    margin-bottom: 28px; max-width: 780px;
+  }
+  h1 .gold { color: var(--gold); }
+  h1 .dim  { color: var(--border2); }
+  .hero-sub {
+    font-size: 17px; font-weight: 300; color: var(--muted);
+    max-width: 500px; line-height: 1.75; margin-bottom: 48px;
+  }
+  .phases {
+    display: flex; align-items: stretch; gap: 1px;
+    background: var(--border); border: 1px solid var(--border);
+    border-radius: 6px; overflow: hidden; max-width: 560px;
+  }
+  .phase { flex: 1; padding: 16px 20px; background: var(--navy); }
+  .phase-label { font-family: var(--mono); font-size: 9px; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 6px; }
+  .phase-title { font-size: 14px; font-weight: 600; color: var(--white); margin-bottom: 4px; }
+  .phase-tools { font-family: var(--mono); font-size: 10px; color: var(--muted); }
+  .phase-arrow { display: flex; align-items: center; justify-content: center; background: var(--black); padding: 0 12px; font-size: 18px; color: var(--border2); }
+
+  .tools-section { padding: 40px 40px 80px; }
+  .section-eyebrow {
+    font-family: var(--mono); font-size: 10px; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 28px; display: flex; align-items: center; gap: 10px;
+  }
+  .section-eyebrow::before { content: ''; width: 20px; height: 1px; background: var(--border2); }
+
+  .phase-header {
+    font-family: var(--disp); font-size: 13px; letter-spacing: .16em; text-transform: uppercase;
+    padding: 10px 16px; border-radius: 4px 4px 0 0;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .ph-source  { background: rgba(212,146,42,.1); color: var(--gold); border: 1px solid rgba(212,146,42,.2); border-bottom: none; }
+  .ph-convert { background: rgba(26,122,74,.1); color: #4cd98a; border: 1px solid rgba(26,122,74,.2); border-bottom: none; }
+
+  .sourcing-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+    background: var(--border); border: 1px solid var(--border);
+    border-radius: 0 6px 6px 6px; overflow: hidden; margin-bottom: 12px;
+  }
+  .convert-grid {
+    background: var(--border); border: 1px solid var(--border);
+    border-radius: 0 6px 6px 6px; overflow: hidden;
+  }
+
+  .tool-card {
+    background: var(--navy); padding: 36px 32px;
+    display: flex; flex-direction: column;
+    position: relative; overflow: hidden; transition: background .2s;
+  }
+  .tool-card:hover { background: var(--navy2); }
+  .tool-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+    height: 2px; opacity: 0; transition: opacity .2s;
+  }
+  .tool-card:hover::after { opacity: 1; }
+  .card-a::after { background: var(--gold); }
+  .card-r::after { background: var(--pink); }
+  .card-n::after { background: var(--green); }
+
+  .tool-num { font-family: var(--disp); font-size: 64px; color: var(--border); line-height: 1; position: absolute; top: 16px; right: 18px; pointer-events: none; }
+  .tool-icon { font-size: 26px; margin-bottom: 18px; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; border-radius: 8px; }
+  .icon-a { background: rgba(212,146,42,.1); }
+  .icon-r { background: rgba(221,42,123,.08); }
+  .icon-n { background: rgba(26,122,74,.1); }
+  .tool-type { font-family: var(--mono); font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .tool-name { font-family: var(--disp); font-size: 26px; letter-spacing: .04em; color: var(--white); margin-bottom: 10px; line-height: 1; }
+  .tool-desc { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; flex: 1; }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 24px; }
+  .chip { font-family: var(--mono); font-size: 9px; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 2px; border: 1px solid var(--border2); color: var(--muted); }
+  .cta {
+    display: inline-flex; align-items: center; gap: 7px; text-decoration: none;
+    font-size: 13px; font-weight: 600; padding: 11px 20px; border-radius: 4px;
+    transition: all .2s; border: 1.5px solid; letter-spacing: .02em; width: fit-content;
+  }
+  .cta-a { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+  .cta-a:hover { background: var(--gold2); border-color: var(--gold2); }
+  .cta-r { background: transparent; color: var(--pink); border-color: rgba(221,42,123,.35); }
+  .cta-r:hover { background: rgba(221,42,123,.08); border-color: var(--pink); }
+  .cta-n { background: var(--green); color: #fff; border-color: var(--green); }
+  .cta-n:hover { background: #15603a; border-color: #15603a; }
+  .tool-meta { margin-top: 12px; font-family: var(--mono); font-size: 9px; letter-spacing: .06em; color: var(--border2); text-transform: uppercase; }
+
+  /* NeverSettle horizontal */
+  .card-n { flex-direction: row; align-items: flex-start; gap: 36px; flex-wrap: wrap; }
+  .n-left { flex: 1; min-width: 260px; display: flex; flex-direction: column; }
+  .n-right { flex: 1; min-width: 260px; }
+  .steps-label { font-family: var(--mono); font-size: 9px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .steps { display: flex; flex-direction: column; gap: 8px; }
+  .step { display: flex; align-items: flex-start; gap: 12px; padding: 10px 14px; background: rgba(255,255,255,.03); border: 1px solid var(--border2); border-radius: 4px; }
+  .step-num { font-family: var(--disp); font-size: 20px; color: var(--green); line-height: 1; flex-shrink: 0; }
+  .step-title { font-size: 12px; font-weight: 600; margin-bottom: 2px; }
+  .step-body { font-size: 11px; color: var(--muted); line-height: 1.5; }
+
+  footer {
+    padding: 28px 40px; border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+  .footer-brand { font-family: var(--disp); font-size: 14px; letter-spacing: .1em; color: var(--muted); }
+  .footer-brand span { color: var(--gold); }
+  .footer-links { display: flex; gap: 20px; list-style: none; }
+  .footer-links a { font-family: var(--mono); font-size: 10px; letter-spacing: .06em; color: var(--muted); text-decoration: none; transition: color .15s; text-transform: uppercase; }
+  .footer-links a:hover { color: var(--text); }
+  .footer-copy { font-family: var(--mono); font-size: 10px; color: var(--border2); }
+
+  @media (max-width: 860px) {
+    nav { padding: 0 20px; }
+    .hero, .tools-section { padding-left: 20px; padding-right: 20px; }
+    .sourcing-grid { grid-template-columns: 1fr; }
+    .card-n { flex-direction: column; }
+    footer { padding: 24px 20px; flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-brand">
+    <div class="nav-logo">MOMENTUM<span>SOLAR</span></div>
+    <div class="nav-divider"></div>
+    <div class="nav-sub">Recruiter Toolbox</div>
+  </a>
+</nav>
+
+<section class="hero">
+  <div class="eyebrow">Momentum Solar · Recruiting Operations</div>
+  <h1>FIND.<br><span class="gold">MESSAGE.</span><br><span class="dim">CONVERT.</span></h1>
+  <p class="hero-sub">Two tools to identify passive high-value candidates on social media and deliver tailored outreach. One tool to master the conversation that closes them.</p>
+  <div class="phases">
+    <div class="phase">
+      <div class="phase-label" style="color:var(--gold)">Phase 1 — Source</div>
+      <div class="phase-title">Identify &amp; message prospects</div>
+      <div class="phase-tools">Athlete Scout · Recruit Scout</div>
+    </div>
+    <div class="phase-arrow">→</div>
+    <div class="phase">
+      <div class="phase-label" style="color:#4cd98a">Phase 2 — Convert</div>
+      <div class="phase-title">Master the candidate call</div>
+      <div class="phase-tools">NeverSettle</div>
+    </div>
+  </div>
+</section>
+
+<section class="tools-section">
+
+  <div class="section-eyebrow">Phase 1 · Sourcing tools</div>
+  <div class="phase-header ph-source">🏹 Identify prospects &amp; deliver tailored messages</div>
+  <div class="sourcing-grid">
+
+    <div class="tool-card card-a">
+      <div class="tool-num">01</div>
+      <div class="tool-icon icon-a">🏆</div>
+      <div class="tool-type">Chrome Extension</div>
+      <div class="tool-name">ATHLETE SCOUT</div>
+      <div class="tool-desc">Click on any Instagram, Facebook, or TikTok profile to instantly score for college athlete background and sales experience. Get a fit score, signal breakdown across two threads, and a personalized outreach message — all in one click. Your recruiter sends it manually.</div>
+      <div class="chips">
+        <span class="chip">College sport</span>
+        <span class="chip">Recent grad</span>
+        <span class="chip">Sales experience</span>
+        <span class="chip">Sports leadership</span>
+        <span class="chip">Tailored DM</span>
+      </div>
+      <a href="https://chrome.google.com/webstore" class="cta cta-a" target="_blank">↓ Add to Chrome</a>
+      <div class="tool-meta">Instagram · Facebook · TikTok</div>
+    </div>
+
+    <div class="tool-card card-r">
+      <div class="tool-num">02</div>
+      <div class="tool-icon icon-r">🔍</div>
+      <div class="tool-type">Chrome Extension</div>
+      <div class="tool-name">RECRUIT SCOUT</div>
+      <div class="tool-desc">Click on any social profile to score behavioral fit signals drawn from Momentum Solar's own sales force data. Resilience, warmth, influence, occupation proximity — each signal explained and each outreach message personalized to what you actually see in the profile.</div>
+      <div class="chips">
+        <span class="chip">Resilience</span>
+        <span class="chip">Warmth</span>
+        <span class="chip">Influence</span>
+        <span class="chip">Occupation fit</span>
+        <span class="chip">Tailored DM</span>
+      </div>
+      <a href="https://chrome.google.com/webstore" class="cta cta-r" target="_blank">↓ Add to Chrome</a>
+      <div class="tool-meta">Instagram · Facebook · TikTok</div>
+    </div>
+
+  </div>
+
+  <div class="section-eyebrow" style="margin-top:52px">Phase 2 · Conversion training</div>
+  <div class="phase-header ph-convert">🎤 Master the candidate conversation</div>
+  <div class="convert-grid">
+    <div class="tool-card card-n">
+      <div class="n-left">
+        <div class="tool-icon icon-n">🎤</div>
+        <div class="tool-type">AI Training Tool · Web App</div>
+        <div class="tool-name">NEVERSETTLE</div>
+        <div class="tool-desc">Your sourcing tools get the right person on the phone. NeverSettle trains you to have the conversation that converts them. Practice real candidate calls with AI personas built from Momentum Solar call data — scored in real time on tactical empathy, mirroring, and WHY discovery.</div>
+        <div class="chips" style="margin-bottom:28px">
+          <span class="chip">Tactical empathy</span>
+          <span class="chip">Mirroring</span>
+          <span class="chip">WHY discovery</span>
+          <span class="chip">Real-time scoring</span>
+          <span class="chip">Voice roleplay</span>
+        </div>
+        <a href="https://jkcta.github.io/never-settle/" class="cta cta-n" target="_blank">→ Launch NeverSettle</a>
+        <div class="tool-meta" style="margin-top:12px">No install needed · Works in browser</div>
+      </div>
+      <div class="n-right">
+        <div class="steps-label">The NeverSettle method</div>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div><div class="step-title">Pick the word</div><div class="step-body">Find an emotion word the candidate used. Mirror it back. Ask what it means to them.</div></div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div><div class="step-title">Ask why it matters</div><div class="step-body">Once you understand the definition — ask why. Go beyond the surface answer.</div></div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div><div class="step-title">Challenge them</div><div class="step-body">They've made a statement about who they are. Make them validate it with a concrete example.</div></div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div><div class="step-title">Complement &amp; ingroup</div><div class="step-body">Complement them on who they want to be. Create an ingroup feeling. That's why we win.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<footer>
+  <div class="footer-brand">MOMENTUM<span>SOLAR</span></div>
+  <ul class="footer-links">
+    <li><a href="https://jkcta.github.io/Recruit-Scout" target="_blank">Recruit Scout Site</a></li>
+    <li><a href="https://jkcta.github.io/Recruit-Scout#privacy" target="_blank">Privacy Policy</a></li>
+    <li><a href="https://jkcta.github.io/never-settle/" target="_blank">NeverSettle</a></li>
+  </ul>
+  <div class="footer-copy">© 2026 Momentum Solar · All rights reserved</div>
+</footer>
+
+</body>
+</html>
